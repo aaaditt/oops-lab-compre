@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP Lab Compre — Zero to Hero Guide</title>
+<style>
+:root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#0969da}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#4493f8}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+a{color:var(--accent)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font:0.9em ui-monospace,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;margin:1em 0}
+th,td{border:1px solid var(--border);padding:6px 12px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+.dl{float:right;font-size:.9em}
+</style></head><body><main>
+<a class="dl" href="/OOP_Lab_Compre_Guide.md" download>Download .md</a>
+<h1 id="oop-lab-compre--zero-to-hero-guide-labs-110">OOP Lab Compre — Zero to Hero Guide (Labs 1–10)</h1>
+<p><strong>ACM Learn · Zero to Hero</strong> · CSF213 / ECOM213 / MACF212 — Object Oriented Programming (Java)</p>
+<p>Everything you need for the OOP lab comprehensive exam: the concepts from every lab, the traps that cost marks, and quick self-check questions at the end of each section. A one-page cheat sheet is at the bottom.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#lab-1--control-flow-input--output">Lab 1 — Control Flow, Input &amp; Output</a></li>
+<li><a href="#lab-2--classes-objects-constructors--methods">Lab 2 — Classes, Objects, Constructors &amp; Methods</a></li>
+<li><a href="#lab-3--encapsulation-comparing-objects--strings">Lab 3 — Encapsulation, Comparing Objects &amp; Strings</a></li>
+<li><a href="#lab-4--arrays-passing-arrays-to-methods--arrays-of-objects">Lab 4 — Arrays, Passing Arrays to Methods &amp; Arrays of Objects</a></li>
+<li><a href="#lab-5--stringtokenizer-stringbuffer--2d-arrays">Lab 5 — StringTokenizer, StringBuffer &amp; 2D Arrays</a></li>
+<li><a href="#lab-6--arraylist">Lab 6 — ArrayList</a></li>
+<li><a href="#lab-7--linkedlist--menu-driven-programs">Lab 7 — LinkedList &amp; Menu-Driven Programs</a></li>
+<li><a href="#lab-8--listiterator-inheritance-extends-super--overriding">Lab 8 — ListIterator, Inheritance (<code>extends</code>, <code>super</code>) &amp; Overriding</a></li>
+<li><a href="#lab-9--interfaces-multiple-inheritance-comparable--comparator">Lab 9 — Interfaces, Multiple Inheritance, Comparable &amp; Comparator</a></li>
+<li><a href="#lab-10--exception-handling">Lab 10 — Exception Handling</a></li>
+<li><a href="#one-page-cheat-sheet">One-page cheat sheet</a></li>
+<li><a href="#exam-day-tips">Exam-day tips</a></li>
+</ul>
+<h3 id="how-to-read-the-self-check-questions">How to read the self-check questions</h3>
+<p>Each lab ends with <strong>Check yourself</strong> questions. Try to answer before reading the answer below each question.</p>
+<hr />
+<h2 id="lab-1--control-flow-input--output">Lab 1 — Control Flow, Input &amp; Output</h2>
+<blockquote>
+<p><strong>Goal:</strong> write logic-driven programs using <code>if/else</code>, loops, <code>switch</code>, and <code>Scanner</code> input.</p>
+</blockquote>
+<hr />
+<h3 id="1-anatomy-of-a-java-program">1. Anatomy of a Java program</h3>
+<pre><code class="language-java">import java.util.Scanner;          // bring in a class from a package
+
+public class Hello {               // file MUST be named Hello.java
+    public static void main(String[] args) {   // entry point
+        System.out.println(&quot;Hi&quot;);  // print + newline
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>visible everywhere (JVM needs to call <code>main</code>)</td>
+</tr>
+<tr>
+<td><code>static</code></td>
+<td>belongs to the class → JVM can call it <strong>without creating an object</strong></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>returns nothing</td>
+</tr>
+<tr>
+<td><code>String[] args</code></td>
+<td>command-line arguments</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exam trap:</strong> the <code>public</code> class name must match the file name exactly (case-sensitive).</p>
+<hr />
+<h3 id="2-primitive-data-types">2. Primitive data types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Example</th>
+<th>Default (as field)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>1 B</td>
+<td><code>byte b = 10;</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>2 B</td>
+<td><code>short s = 300;</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4 B</td>
+<td><code>int n = 7;</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>8 B</td>
+<td><code>long big = 9000000000L;</code></td>
+<td>0L</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>4 B</td>
+<td><code>float f = 3.5f;</code> ← <strong>needs <code>f</code></strong></td>
+<td>0.0f</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8 B</td>
+<td><code>double d = 3.5;</code></td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>2 B</td>
+<td><code>char c = 'A';</code> (single quotes)</td>
+<td><code>'\u0000'</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>—</td>
+<td><code>boolean ok = true;</code></td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Local variables have NO default value</strong> — using one before assigning is a compile error.</li>
+<li><code>String</code> is <strong>not</strong> primitive — it's a class (reference type).</li>
+</ul>
+<h4 id="type-casting">Type casting</h4>
+<pre><code class="language-java">int i = 10;
+double d = i;          // widening: automatic
+double x = 9.78;
+int y = (int) x;       // narrowing: explicit cast → 9 (truncates, doesn't round)
+int a = 7, b = 2;
+System.out.println(a / b);          // 3   ← integer division!
+System.out.println((double) a / b); // 3.5
+</code></pre>
+<hr />
+<h3 id="3-reading-input-with-scanner">3. Reading input with <code>Scanner</code></h3>
+<pre><code class="language-java">Scanner sc = new Scanner(System.in);
+int n       = sc.nextInt();
+double d    = sc.nextDouble();
+String word = sc.next();       // reads ONE word (stops at space)
+String line = sc.nextLine();   // reads the WHOLE line
+</code></pre>
+<h4 id="the-classic-nextint--nextline-bug">⚠️ The classic <code>nextInt()</code> + <code>nextLine()</code> bug</h4>
+<pre><code class="language-java">int age = sc.nextInt();        // user types &quot;20⏎&quot; → reads 20, leaves &quot;⏎&quot; in buffer
+String name = sc.nextLine();   // reads the leftover &quot;⏎&quot; → name = &quot;&quot;  😱
+</code></pre>
+<p><strong>Fix:</strong> add an extra <code>sc.nextLine();</code> after <code>nextInt()</code> to eat the newline.</p>
+<hr />
+<h3 id="4-if--else-if--else">4. if / else if / else</h3>
+<pre><code class="language-java">if (guess == fav)       System.out.println(&quot;Correct!&quot;);
+else if (guess &lt; fav)   System.out.println(&quot;Too low!&quot;);
+else                    System.out.println(&quot;Too high!&quot;);
+</code></pre>
+<ul>
+<li>Comparing <strong>numbers</strong> → <code>==</code>. Comparing <strong>Strings</strong> → <code>.equals()</code> (see Lab 3).</li>
+</ul>
+<hr />
+<h3 id="5-loops">5. Loops</h3>
+<pre><code class="language-java">for (int i = 1; i &lt;= 10; i++) { ... }   // known number of iterations
+
+int i = 1;
+while (i &lt;= 10) { ...; i++; }             // checks BEFORE each run (may run 0 times)
+
+int j = 1;
+do { ...; j++; } while (j &lt;= 10);         // checks AFTER → runs AT LEAST once  (note the ; )
+</code></pre>
+<ul>
+<li><code>break</code> → exit the loop immediately. <code>continue</code> → skip to next iteration.</li>
+</ul>
+<hr />
+<h3 id="6-switch-case">6. switch-case</h3>
+<pre><code class="language-java">switch (day) {
+    case 1: System.out.println(&quot;Monday&quot;); break;
+    case 2: System.out.println(&quot;Tuesday&quot;); break;
+    ...
+    default: System.out.println(&quot;Invalid input&quot;);
+}
+</code></pre>
+<ul>
+<li><strong>Forgetting <code>break</code> → fall-through</strong>: execution continues into the next case!</li>
+<li>Works with <code>int</code>, <code>char</code>, <code>String</code>, enums. <strong>Not</strong> with <code>double</code>, <code>float</code>, <code>long</code>, <code>boolean</code>.</li>
+</ul>
+<hr />
+<h3 id="check-yourself">✅ Check yourself</h3>
+<p><strong>Q1.</strong> What does <code>System.out.println(5 / 2 * 2.0);</code> print?</p>
+<p><strong>A:</strong> <code>4.0</code> — <code>5/2</code> is integer division = <code>2</code>, then <code>2 * 2.0 = 4.0</code>.</p>
+<p><strong>Q2.</strong> Minimum times a do-while body runs? A while body?</p>
+<p><strong>A:</strong> do-while: <strong>1</strong>. while: <strong>0</strong>.</p>
+<p><strong>Q3.</strong> What happens if you remove all <code>break</code>s and input 6 in the day switch?</p>
+<p><strong>A:</strong> Prints Saturday, Sunday, <em>and</em> "Invalid input" — fall-through runs every case below the match.</p>
+<p><strong>Q4.</strong> Why can <code>main</code> be called without an object?</p>
+<p><strong>A:</strong> It's <code>static</code> — it belongs to the class itself, not to any instance.</p>
+<hr />
+<h2 id="lab-2--classes-objects-constructors--methods">Lab 2 — Classes, Objects, Constructors &amp; Methods</h2>
+<blockquote>
+<p><strong>Goal:</strong> model real things (a movie ticket, a bank account) as <strong>classes</strong>, create <strong>objects</strong>, and give them <strong>behaviour</strong> through methods.</p>
+</blockquote>
+<hr />
+<h3 id="1-class-vs-object">1. Class vs Object</h3>
+<ul>
+<li><strong>Class</strong> = blueprint (cookie-cutter). Says <em>what data</em> and <em>what actions</em> a thing has.</li>
+<li><strong>Object</strong> = an actual instance built from the blueprint (the cookie). Lives on the <strong>heap</strong>.</li>
+</ul>
+<pre><code class="language-java">class MovieTicket {                 // blueprint
+    String movieName;               // instance variables (fields / state)
+    int numTickets;
+    double ticketPrice;
+
+    double calculateTotal() {       // method (behaviour)
+        return numTickets * ticketPrice;
+    }
+}
+
+MovieTicket t = new MovieTicket();  // 't' is a REFERENCE to an object on the heap
+</code></pre>
+<hr />
+<h3 id="2-instance-vs-static-class-variables">2. Instance vs static (class) variables</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Instance variable</th>
+<th>Static variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declared</td>
+<td><code>int count;</code></td>
+<td><code>static int count;</code></td>
+</tr>
+<tr>
+<td>Copies</td>
+<td>one <strong>per object</strong></td>
+<td><strong>one shared</strong> by all objects</td>
+</tr>
+<tr>
+<td>Accessed via</td>
+<td><code>obj.count</code></td>
+<td><code>ClassName.count</code></td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>name, balance, price</td>
+<td>counter of objects created, constants</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A <strong>static method</strong> can't use instance variables or <code>this</code> directly — there's no object!</li>
+</ul>
+<hr />
+<h3 id="3-constructors">3. Constructors</h3>
+<p>A special method that <strong>initialises</strong> a new object.
+- Same name as the class, <strong>no return type</strong> (not even <code>void</code>).
+- Runs automatically on <code>new</code>.</p>
+<pre><code class="language-java">class BankAccount {
+    String accountHolder;
+    double principal;
+
+    // parameterised constructor
+    BankAccount(String accountHolder, double principal) {
+        this.accountHolder = accountHolder;   // this.field = parameter
+        this.principal = principal;
+    }
+}
+</code></pre>
+<h4 id="key-rules">Key rules</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default constructor</strong></td>
+<td>Java gives you a free no-arg constructor <strong>only if you write none</strong></td>
+</tr>
+<tr>
+<td>Write any constructor →</td>
+<td>free default disappears. <code>new BankAccount()</code> now = <strong>compile error</strong></td>
+</tr>
+<tr>
+<td><strong>Overloading</strong></td>
+<td>multiple constructors with different parameter lists</td>
+</tr>
+<tr>
+<td><code>this(...)</code></td>
+<td>call another constructor of the same class — must be the <strong>first line</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="why-this">Why <code>this</code>?</h4>
+<p>When the parameter has the same name as the field, the parameter <strong>shadows</strong> the field.</p>
+<pre><code class="language-java">BankAccount(String accountHolder) {
+    accountHolder = accountHolder;       // ❌ assigns param to itself — field stays null
+    this.accountHolder = accountHolder;  // ✅
+}
+</code></pre>
+<hr />
+<h3 id="4-methods">4. Methods</h3>
+<pre><code class="language-java">returnType name(paramType p1, paramType p2) { ... return value; }
+</code></pre>
+<ul>
+<li><code>void</code> → returns nothing. Otherwise <strong>must</strong> <code>return</code> a value of that type.</li>
+<li><strong>Method overloading</strong>: same name, different parameter list (type/number/order). Return type alone is <strong>not</strong> enough.</li>
+</ul>
+<h4 id="java-is-always-pass-by-value">Java is ALWAYS pass-by-value</h4>
+<ul>
+<li>Primitive passed → a <strong>copy</strong> of the value. Changing it inside the method doesn't affect the caller.</li>
+<li>Object passed → a <strong>copy of the reference</strong>. Both point to the same object, so <strong>changing the object's fields IS visible</strong> to the caller. Reassigning the parameter (<code>p = new X()</code>) is <strong>not</strong>.</li>
+</ul>
+<hr />
+<h3 id="5-formatting-output">5. Formatting output</h3>
+<pre><code class="language-java">System.out.printf(&quot;Total Amount: %.2f%n&quot;, 750.0);   // Total Amount: 750.00
+String s = String.format(&quot;%-10s|%5d&quot;, &quot;Tom&quot;, 42);  // left-pad / right-pad
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>int/long</td>
+</tr>
+<tr>
+<td><code>%f</code>, <code>%.2f</code></td>
+<td>double/float (2 decimals)</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>String (or anything — calls toString)</td>
+</tr>
+<tr>
+<td><code>%n</code></td>
+<td>newline</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="check-yourself_1">✅ Check yourself</h3>
+<p><strong>Q1.</strong> A class has only <code>Point(int x, int y)</code>. Does <code>new Point()</code> compile?</p>
+<p><strong>A:</strong> <strong>No.</strong> Once you write any constructor, Java stops providing the default no-arg one.</p>
+<p><strong>Q2.</strong> Can a constructor have a return type?</p>
+<p><strong>A:</strong> No. If you write <code>void MovieTicket()</code>, it becomes an ordinary <strong>method</strong> that happens to share the class name — not a constructor.</p>
+<p><strong>Q3.</strong> Ten objects are created. How many copies of a <code>static int count</code> exist?</p>
+<p><strong>A:</strong> <strong>One</strong> — static fields are shared by the whole class.</p>
+<p><strong>Q4.</strong> <code>void change(int x){ x = 99; }</code> — after <code>int a=5; change(a);</code> what is <code>a</code>?</p>
+<p><strong>A:</strong> Still <strong>5</strong>. Java passes a copy of the primitive.</p>
+<hr />
+<h2 id="lab-3--encapsulation-comparing-objects--strings">Lab 3 — Encapsulation, Comparing Objects &amp; Strings</h2>
+<blockquote>
+<p><strong>Goal:</strong> design a class from a <strong>class diagram</strong> (Laptop), compare two objects, and do string processing.</p>
+</blockquote>
+<hr />
+<h3 id="1-reading-a-uml-class-diagram">1. Reading a UML class diagram</h3>
+<pre><code>------------------------
+|        Laptop        |   ← class name
+------------------------
+| - brand : String     |   ← fields   ( - = private )
+| - processor : String |
+| - price : double     |
+------------------------
+| + upgrade(String)    |   ← methods  ( + = public )
+| + discount(double)   |
+| + display() : void   |   ← &quot;: void&quot; = return type
+------------------------
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Access modifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td><code>private</code></td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td><code>public</code></td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td><code>protected</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>default (package)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="2-access-modifiers">2. Access modifiers</h3>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Same class</th>
+<th>Same package</th>
+<th>Subclass (other pkg)</th>
+<th>Everywhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><em>(default)</em></td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="3-encapsulation-getters--setters">3. Encapsulation (getters &amp; setters)</h3>
+<p><strong>Hide data (<code>private</code>), expose controlled access (<code>public</code> methods).</strong></p>
+<pre><code class="language-java">class Laptop {
+    private double price;
+    public double getPrice() { return price; }          // getter
+    public void setPrice(double price) {                // setter can VALIDATE
+        if (price &gt;= 0) this.price = price;
+    }
+}
+</code></pre>
+<p>Why? The object protects its own rules — nobody can set <code>price = -500</code> from outside.</p>
+<hr />
+<h3 id="4-comparing-objects">4. Comparing objects</h3>
+<pre><code class="language-java">Laptop cheaper = (l1.getPrice() &lt; l2.getPrice()) ? l1 : l2;   // ternary picks an object
+cheaper.display();
+</code></pre>
+<ul>
+<li><code>l1 == l2</code> → compares <strong>references</strong> (same object in memory?), NOT contents.</li>
+<li>To compare contents, compare fields (or override <code>equals()</code>).</li>
+</ul>
+<hr />
+<h3 id="5-strings--the-essentials">5. Strings — the essentials</h3>
+<p><strong>Strings are immutable</strong>: every "modifying" method returns a <strong>new</strong> String.</p>
+<pre><code class="language-java">String s = &quot;hello&quot;;
+s.toUpperCase();          // result thrown away! s is still &quot;hello&quot;
+s = s.toUpperCase();      // ✅ now s = &quot;HELLO&quot;
+</code></pre>
+<h4 id="vs-equals"><code>==</code> vs <code>.equals()</code></h4>
+<pre><code class="language-java">String a = &quot;hi&quot;;
+String b = &quot;hi&quot;;               // same literal → same object from the String pool
+String c = new String(&quot;hi&quot;);   // forced NEW object on heap
+a == b        // true  (same pooled object)
+a == c        // false (different objects)
+a.equals(c)   // true  (same characters)  ← ALWAYS use this for content
+a.equalsIgnoreCase(&quot;HI&quot;)  // true
+</code></pre>
+<h4 id="must-know-methods">Must-know methods</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length()</code></td>
+<td><code>"Hello".length()</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>charAt(i)</code></td>
+<td><code>"Hello".charAt(1)</code></td>
+<td><code>'e'</code></td>
+</tr>
+<tr>
+<td><code>substring(b)</code> / <code>substring(b, e)</code></td>
+<td><code>"Hello".substring(1, 3)</code></td>
+<td><code>"el"</code> (e excluded)</td>
+</tr>
+<tr>
+<td><code>indexOf(x)</code></td>
+<td><code>"Hello".indexOf('l')</code></td>
+<td>2 (−1 if absent)</td>
+</tr>
+<tr>
+<td><code>toUpperCase()</code> / <code>toLowerCase()</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>trim()</code></td>
+<td><code>"  hi ".trim()</code></td>
+<td><code>"hi"</code></td>
+</tr>
+<tr>
+<td><code>contains(s)</code></td>
+<td><code>"Hello".contains("ell")</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>startsWith(s)</code> / <code>endsWith(s)</code></td>
+<td><code>"Hiabc".endsWith("abc")</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>replace(a, b)</code></td>
+<td><code>"aXa".replace('a','b')</code></td>
+<td><code>"bXb"</code></td>
+</tr>
+<tr>
+<td><code>split(regex)</code></td>
+<td><code>"a,b,c".split(",")</code></td>
+<td><code>["a","b","c"]</code></td>
+</tr>
+<tr>
+<td><code>compareTo(s)</code></td>
+<td><code>"apple".compareTo("banana")</code></td>
+<td>negative</td>
+</tr>
+<tr>
+<td><code>toCharArray()</code></td>
+<td></td>
+<td><code>char[]</code></td>
+</tr>
+<tr>
+<td><code>String.valueOf(x)</code></td>
+<td><code>String.valueOf(42)</code></td>
+<td><code>"42"</code></td>
+</tr>
+<tr>
+<td><code>Integer.parseInt(s)</code></td>
+<td><code>Integer.parseInt("42")</code></td>
+<td>42</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="check-yourself_2">✅ Check yourself</h3>
+<p><strong>Q1.</strong> <code>new String("x") == new String("x")</code>?</p>
+<p><strong>A:</strong> <strong>false</strong> — two distinct objects. <code>.equals()</code> would be true.</p>
+<p><strong>Q2.</strong> <code>"Hello".substring(1, 4)</code>?</p>
+<p><strong>A:</strong> <code>"ell"</code> — begin index included, end index excluded.</p>
+<p><strong>Q3.</strong> Why make fields private if we then add getters/setters anyway?</p>
+<p><strong>A:</strong> Control: setters can validate, fields can be made read-only (getter but no setter), and the internal representation can change without breaking callers.</p>
+<p><strong>Q4.</strong> After <code>String s="abc"; s.concat("d");</code> what is <code>s</code>?</p>
+<p><strong>A:</strong> <code>"abc"</code> — strings are immutable; the result of concat was discarded.</p>
+<hr />
+<h2 id="lab-4--arrays-passing-arrays-to-methods--arrays-of-objects">Lab 4 — Arrays, Passing Arrays to Methods &amp; Arrays of Objects</h2>
+<blockquote>
+<p><strong>Goal:</strong> store many values/objects, pass them to methods, and search them (count, min, max).</p>
+</blockquote>
+<hr />
+<h3 id="1-array-basics">1. Array basics</h3>
+<pre><code class="language-java">int[] arr = new int[5];            // 5 slots, all 0 (default)
+int[] nums = {5, 2, 5, 8};         // declare + initialise
+arr.length                          // 5  ← a FIELD, no ()   (String uses length() — a method!)
+arr[0] = 10;                        // index 0 .. length-1
+arr[5] = 1;                         // 💥 ArrayIndexOutOfBoundsException
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Element type</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>long</code>, ...</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>'\u0000'</code></td>
+</tr>
+<tr>
+<td>any object (<code>String</code>, <code>Car</code>)</td>
+<td><strong>null</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="reading-n-values-from-the-user">Reading n values from the user</h4>
+<pre><code class="language-java">int n = sc.nextInt();
+int[] a = new int[n];
+for (int i = 0; i &lt; n; i++) a[i] = sc.nextInt();
+</code></pre>
+<h4 id="enhanced-for-loop-for-each">Enhanced for-loop (for-each)</h4>
+<pre><code class="language-java">for (int x : a) System.out.print(x + &quot; &quot;);   // read-only walk; no index available
+</code></pre>
+<hr />
+<h3 id="2-passing-arrays-to-methods">2. Passing arrays to methods</h3>
+<pre><code class="language-java">static int countKey(int[] arr, int key) {
+    int count = 0;
+    for (int x : arr) if (x == key) count++;
+    return count;
+}
+// call:
+int c = countKey(a, 5);
+</code></pre>
+<ul>
+<li>The method receives a <strong>copy of the reference</strong> → it works on the <strong>same array</strong>.
+  Changing <code>arr[i]</code> inside the method changes the caller's array.</li>
+</ul>
+<hr />
+<h3 id="3--array-of-objects--the-two-step-trap">3. ⭐ Array of objects — the TWO-step trap</h3>
+<pre><code class="language-java">Car[] cars = new Car[3];     // step 1: creates 3 EMPTY slots (all null). NO Car objects yet!
+cars[0].calcTotal();         // 💥 NullPointerException
+
+for (int i = 0; i &lt; 3; i++)
+    cars[i] = new Car(...);  // step 2: create each object
+</code></pre>
+<blockquote>
+<p><code>new Car[3]</code> creates the <strong>array</strong>, not the cars. This is asked <strong>constantly</strong>.</p>
+</blockquote>
+<hr />
+<h3 id="4-find-min--max-object--the-pattern">4. Find min / max object — the pattern</h3>
+<pre><code class="language-java">Car min = cars[0];                       // assume first is smallest
+for (int i = 1; i &lt; cars.length; i++)
+    if (cars[i].getGrandTotal() &lt; min.getGrandTotal())
+        min = cars[i];
+min.display();
+</code></pre>
+<p>Same pattern for max, second-largest (track two variables), longest name, etc.</p>
+<hr />
+<h3 id="5-useful-helpers-in-javautilarrays">5. Useful helpers in <code>java.util.Arrays</code></h3>
+<pre><code class="language-java">Arrays.sort(a);                       // ascending
+Arrays.toString(a);                   // &quot;[2, 5, 5, 8]&quot;  ← printing `a` directly gives [I@1b6d3586
+Arrays.fill(a, 0);
+int[] b = Arrays.copyOf(a, a.length);
+</code></pre>
+<hr />
+<h3 id="check-yourself_3">✅ Check yourself</h3>
+<p><strong>Q1.</strong> <code>String[] s = new String[3]; System.out.println(s[0].length());</code></p>
+<p><strong>A:</strong> <strong>NullPointerException</strong> — <code>s[0]</code> is <code>null</code>.</p>
+<p><strong>Q2.</strong> <code>arr.length</code> vs <code>str.length()</code>?</p>
+<p><strong>A:</strong> Arrays: <code>length</code> is a <strong>field</strong>. Strings: <code>length()</code> is a <strong>method</strong>. (ArrayList: <code>size()</code>.)</p>
+<p><strong>Q3.</strong> Method does <code>arr[0] = 99;</code> — does the caller see it?</p>
+<p><strong>A:</strong> <strong>Yes</strong> — the method got a copy of the reference, pointing to the same array.</p>
+<p><strong>Q4.</strong> How to find the second largest in one pass?</p>
+<p><strong>A:</strong> Keep <code>first</code> and <code>second</code>. If <code>x &gt; first</code>: <code>second = first; first = x;</code> else if <code>x &gt; second &amp;&amp; x != first</code>: <code>second = x</code>.</p>
+<hr />
+<h2 id="lab-5--stringtokenizer-stringbuffer--2d-arrays">Lab 5 — StringTokenizer, StringBuffer &amp; 2D Arrays</h2>
+<blockquote>
+<p><strong>Goal:</strong> split text into words, build/modify strings efficiently, and arrange data in a matrix.</p>
+</blockquote>
+<hr />
+<h3 id="1-stringtokenizer--split-a-string-into-tokens">1. StringTokenizer — split a string into tokens</h3>
+<pre><code class="language-java">import java.util.StringTokenizer;
+
+StringTokenizer st = new StringTokenizer(&quot;Stop spam now&quot;);          // default delimiter: whitespace
+StringTokenizer st2 = new StringTokenizer(&quot;a,b;c&quot;, &quot;,;&quot;);           // custom delimiters (each char)
+
+while (st.hasMoreTokens()) {
+    String word = st.nextToken();
+}
+st.countTokens();   // tokens REMAINING (decreases as you call nextToken)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasMoreTokens()</code></td>
+<td>any tokens left?</td>
+</tr>
+<tr>
+<td><code>nextToken()</code></td>
+<td>return next token</td>
+</tr>
+<tr>
+<td><code>countTokens()</code></td>
+<td>how many are left</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Modern alternative: <code>str.split(" ")</code> → returns an array. Use StringTokenizer when the lab asks for it.</p>
+</blockquote>
+<hr />
+<h3 id="2-stringbuffer--a-mutable-string">2. StringBuffer — a <strong>mutable</strong> string</h3>
+<p><code>String</code> is immutable → <code>s = s + x</code> in a loop creates a new object every time.
+<code>StringBuffer</code> changes <strong>itself in place</strong>.</p>
+<pre><code class="language-java">StringBuffer sb = new StringBuffer(&quot;Hello&quot;);
+sb.append(&quot; World&quot;);      // Hello World
+sb.insert(0, &quot;&gt;&gt; &quot;);      // &gt;&gt; Hello World
+sb.reverse();             // dlroW olleH &gt;&gt;
+sb.deleteCharAt(0);
+sb.delete(0, 3);          // remove [0,3)
+sb.replace(0, 2, &quot;XY&quot;);
+sb.setCharAt(0, 'Z');
+sb.length();
+sb.toString();            // back to String
+</code></pre>
+<h4 id="string-vs-stringbuffer-vs-stringbuilder">String vs StringBuffer vs StringBuilder</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>String</th>
+<th>StringBuffer</th>
+<th>StringBuilder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutable?</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Thread-safe?</td>
+<td>✅ (immutable)</td>
+<td>✅ synchronized</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>slow for repeated changes</td>
+<td>medium</td>
+<td>fastest</td>
+</tr>
+<tr>
+<td>Has <code>reverse()</code></td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exam trap:</strong> <code>sb1.equals(sb2)</code> on StringBuffers compares <strong>references</strong>, not content! Use <code>sb1.toString().equals(sb2.toString())</code>.</p>
+<hr />
+<h3 id="3-2d-arrays-matrices">3. 2D arrays (matrices)</h3>
+<pre><code class="language-java">int[][] m = new int[2][4];         // 2 rows, 4 columns
+int[][] g = { {1,2,3}, {4,5,6} };  // initialiser
+
+m.length        // number of ROWS (2)
+m[0].length     // number of COLUMNS in row 0 (4)
+
+for (int i = 0; i &lt; m.length; i++) {          // rows
+    for (int j = 0; j &lt; m[i].length; j++) {   // columns
+        System.out.print(m[i][j] + &quot; &quot;);
+    }
+    System.out.println();                     // newline after each row
+}
+</code></pre>
+<h4 id="1d-index--2d-position-the-seatingchart-trick">⭐ 1D index → 2D position (the SeatingChart trick)</h4>
+<p>For a string filled <strong>row by row</strong> into <code>rows × cols</code>:</p>
+<pre><code>char at position k  →  row = k / cols,  col = k % cols
+cell (i, j)         →  k = i * cols + j
+</code></pre>
+<p>"ABCDEFGH", 2×4:</p>
+<pre><code>A B C D      ← k = 0..3   (i = 0)
+E F G H      ← k = 4..7   (i = 1)
+</code></pre>
+<p>Always check <code>rows * cols == label.length()</code> (or at least <code>&gt;=</code>) to avoid <code>StringIndexOutOfBoundsException</code>.</p>
+<h4 id="jagged-arrays">Jagged arrays</h4>
+<pre><code class="language-java">int[][] jag = new int[3][];   // rows can have DIFFERENT lengths
+jag[0] = new int[1];
+jag[1] = new int[4];
+</code></pre>
+<hr />
+<h3 id="check-yourself_4">✅ Check yourself</h3>
+<p><strong>Q1.</strong> <code>st.countTokens()</code> after calling <code>nextToken()</code> once on "a b c"?</p>
+<p><strong>A:</strong> <strong>2</strong> — it counts tokens <em>remaining</em>.</p>
+<p><strong>Q2.</strong> Why is StringBuffer preferred over String when building a string in a loop?</p>
+<p><strong>A:</strong> String is immutable, so each <code>+</code> makes a new object. StringBuffer modifies one object in place.</p>
+<p><strong>Q3.</strong> For a 3×5 matrix stored row-wise from a 1D string, where does index 11 go?</p>
+<p><strong>A:</strong> row = 11 / 5 = <strong>2</strong>, col = 11 % 5 = <strong>1</strong>.</p>
+<p><strong>Q4.</strong> <code>new StringBuffer("a").equals(new StringBuffer("a"))</code>?</p>
+<p><strong>A:</strong> <strong>false</strong> — StringBuffer does not override <code>equals()</code>.</p>
+<hr />
+<h2 id="lab-6--arraylist">Lab 6 — ArrayList</h2>
+<blockquote>
+<p><strong>Goal:</strong> use a <strong>resizable</strong> list to add, remove, update and search data — including lists of your own objects.</p>
+</blockquote>
+<hr />
+<h3 id="1-why-arraylist-over-arrays">1. Why ArrayList over arrays?</h3>
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>ArrayList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed size</td>
+<td><strong>Grows/shrinks</strong> automatically</td>
+</tr>
+<tr>
+<td>Primitives or objects</td>
+<td><strong>Objects only</strong> (<code>Integer</code>, not <code>int</code>)</td>
+</tr>
+<tr>
+<td><code>arr.length</code></td>
+<td><code>list.size()</code></td>
+</tr>
+<tr>
+<td><code>arr[i]</code></td>
+<td><code>list.get(i)</code></td>
+</tr>
+<tr>
+<td>No built-in add/remove</td>
+<td><code>add</code>, <code>remove</code>, <code>contains</code>, <code>indexOf</code>...</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">import java.util.ArrayList;
+
+ArrayList&lt;String&gt; movies = new ArrayList&lt;&gt;();   // &lt;String&gt; = generic type (diamond &lt;&gt; infers it)
+ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;();    // wrapper class, not int
+</code></pre>
+<h4 id="wrapper-classes--autoboxing">Wrapper classes &amp; autoboxing</h4>
+<p><code>int↔Integer</code>, <code>double↔Double</code>, <code>char↔Character</code>, <code>boolean↔Boolean</code>...</p>
+<pre><code class="language-java">nums.add(5);            // autoboxing: int 5 → Integer
+int x = nums.get(0);    // unboxing: Integer → int
+</code></pre>
+<hr />
+<h3 id="2-core-operations-all-asked-in-the-lab">2. Core operations (all asked in the lab)</h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add at end</td>
+<td><code>list.add("Joker")</code></td>
+</tr>
+<tr>
+<td>add at position</td>
+<td><code>list.add(0, "Avatar")</code> → shifts others right</td>
+</tr>
+<tr>
+<td>get</td>
+<td><code>list.get(i)</code></td>
+</tr>
+<tr>
+<td><strong>update / replace</strong></td>
+<td><code>list.set(i, "Parasite")</code> (returns old value)</td>
+</tr>
+<tr>
+<td>remove by index</td>
+<td><code>list.remove(2)</code> → 3rd element</td>
+</tr>
+<tr>
+<td>remove by value</td>
+<td><code>list.remove("Titanic")</code> (first match; returns boolean)</td>
+</tr>
+<tr>
+<td>search</td>
+<td><code>list.contains("Titanic")</code>, <code>list.indexOf("Titanic")</code> (−1 if absent)</td>
+</tr>
+<tr>
+<td>size / empty</td>
+<td><code>list.size()</code>, <code>list.isEmpty()</code></td>
+</tr>
+<tr>
+<td>clear</td>
+<td><code>list.clear()</code></td>
+</tr>
+<tr>
+<td>print</td>
+<td><code>System.out.println(list)</code> → <code>[A, B, C]</code> (toString built-in)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Positions are 0-based:</strong> "3rd movie" = index <strong>2</strong>, "last" = index <code>size() - 1</code>.</p>
+<h4 id="removeint-vs-removeobject-with-integer-lists">⚠️ remove(int) vs remove(Object) with Integer lists</h4>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; n = new ArrayList&lt;&gt;(Arrays.asList(10, 20, 30));
+n.remove(1);                    // removes INDEX 1 → [10, 30]
+n.remove(Integer.valueOf(10));  // removes VALUE 10 → [30]
+</code></pre>
+<hr />
+<h3 id="3-iterating">3. Iterating</h3>
+<pre><code class="language-java">for (int i = 0; i &lt; list.size(); i++) System.out.println(list.get(i));  // index loop
+for (String m : list) System.out.println(m);                            // for-each
+</code></pre>
+<p><strong>Never remove inside a for-each</strong> → <code>ConcurrentModificationException</code>. Use an <code>Iterator</code> and <code>it.remove()</code>, or <code>list.removeIf(...)</code>.</p>
+<hr />
+<h3 id="4-arraylist-of-objects">4. ArrayList of objects</h3>
+<pre><code class="language-java">class CartItem { String productName; int quantity; double price; ... }
+
+ArrayList&lt;CartItem&gt; cart = new ArrayList&lt;&gt;();
+cart.add(new CartItem(&quot;Laptop&quot;, 1, 45000));
+
+// search by a field
+for (CartItem c : cart)
+    if (c.getProductName().equalsIgnoreCase(target)) { ...found... }
+
+// filter
+for (CartItem c : cart)
+    if (c.getQuantity() &gt; 2) c.display();
+</code></pre>
+<blockquote>
+<p><code>cart.contains(new CartItem("Laptop",1,45000))</code> is <strong>false</strong> unless you override <code>equals()</code> — it compares references by default. Search <strong>by field</strong> instead.</p>
+</blockquote>
+<hr />
+<h3 id="check-yourself_5">✅ Check yourself</h3>
+<p><strong>Q1.</strong> List is [A, B, C, D]. After <code>add(1,"X")</code> then <code>remove(3)</code>?</p>
+<p><strong>A:</strong> [A, X, B, C, D] → remove index 3 (C) → <strong>[A, X, B, D]</strong>.</p>
+<p><strong>Q2.</strong> Can you write <code>ArrayList&amp;lt;int&amp;gt;</code>?</p>
+<p><strong>A:</strong> <strong>No</strong> — generics need objects. Use <code>ArrayList&lt;Integer&gt;</code>.</p>
+<p><strong>Q3.</strong> Difference between <code>set(i, x)</code> and <code>add(i, x)</code>?</p>
+<p><strong>A:</strong> <code>set</code> <strong>replaces</strong> (size unchanged). <code>add</code> <strong>inserts</strong> and shifts (size + 1).</p>
+<p><strong>Q4.</strong> Why does printing an <code>ArrayList&amp;lt;CartItem&amp;gt;</code> show <code>CartItem@1b6d3586</code>?</p>
+<p><strong>A:</strong> CartItem doesn't override <code>toString()</code>. Override it to print meaningful text.</p>
+<hr />
+<h2 id="lab-7--linkedlist--menu-driven-programs">Lab 7 — LinkedList &amp; Menu-Driven Programs</h2>
+<blockquote>
+<p><strong>Goal:</strong> use <code>LinkedList</code> for dynamic data, and build a <strong>menu-driven</strong> program with add / remove / update / display.</p>
+</blockquote>
+<hr />
+<h3 id="1-how-a-linkedlist-is-stored">1. How a LinkedList is stored</h3>
+<pre><code> head                                    tail
+ [Milk | •]──►[Bread | •]──►[Eggs | •]──►null      (Java's is actually DOUBLY linked: each node also points back)
+</code></pre>
+<ul>
+<li>Each <strong>node</strong> holds data + link(s) to neighbours. Not contiguous in memory.</li>
+<li>Insert/delete at the ends = just relink → <strong>O(1)</strong>.</li>
+<li><code>get(i)</code> must walk from an end → <strong>O(n)</strong>.</li>
+</ul>
+<hr />
+<h3 id="2-arraylist-vs-linkedlist--frequent-vivatheory-question">2. ArrayList vs LinkedList ⭐ (frequent viva/theory question)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ArrayList</th>
+<th>LinkedList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal</td>
+<td>dynamic <strong>array</strong></td>
+<td><strong>doubly linked</strong> nodes</td>
+</tr>
+<tr>
+<td><code>get(i)</code> random access</td>
+<td><strong>fast</strong> O(1)</td>
+<td>slow O(n)</td>
+</tr>
+<tr>
+<td>insert/delete at <strong>start/middle</strong></td>
+<td>slow (shift elements)</td>
+<td><strong>fast</strong> (relink) once there</td>
+</tr>
+<tr>
+<td>insert/delete at end</td>
+<td>fast (amortised)</td>
+<td>fast</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>less</td>
+<td>more (stores links)</td>
+</tr>
+<tr>
+<td>Extra methods</td>
+<td>—</td>
+<td><code>addFirst</code>, <code>addLast</code>, <code>removeFirst</code>, <code>getFirst</code>, <code>peek</code>, <code>poll</code>, <code>push</code>, <code>pop</code> (also a Queue/Deque)</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>lots of <strong>reading</strong> by index</td>
+<td>lots of <strong>inserting/removing</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both implement the <code>List</code> interface → <strong>same core methods</strong>: <code>add</code>, <code>remove</code>, <code>set</code>, <code>get</code>, <code>contains</code>, <code>indexOf</code>, <code>size</code>.</p>
+<hr />
+<h3 id="3-linkedlist-specific-methods">3. LinkedList-specific methods</h3>
+<pre><code class="language-java">LinkedList&lt;String&gt; cart = new LinkedList&lt;&gt;();
+cart.add(&quot;Milk&quot;);          // end
+cart.addFirst(&quot;Bread&quot;);    // start
+cart.addLast(&quot;Eggs&quot;);      // end
+cart.getFirst(); cart.getLast();
+cart.removeFirst(); cart.removeLast();
+</code></pre>
+<hr />
+<h3 id="4--the-menu-driven-template-reuse-for-lab-7-lab-8-and-any-compre-question">4. ⭐ The menu-driven template (reuse for Lab 7, Lab 8 and any compre question)</h3>
+<pre><code class="language-java">Scanner sc = new Scanner(System.in);
+int choice;
+do {
+    System.out.println(&quot;1. Add  2. Remove  3. Update  4. Display  5. Exit&quot;);
+    System.out.print(&quot;Enter choice: &quot;);
+    choice = sc.nextInt();
+    sc.nextLine();                         // eat newline before reading names!
+    switch (choice) {
+        case 1: ...; break;
+        case 2: ...; break;
+        case 3: ...; break;
+        case 4: ...; break;
+        case 5: System.out.println(&quot;Program terminated.&quot;); break;
+        default: System.out.println(&quot;Invalid choice&quot;);
+    }
+} while (choice != 5);
+</code></pre>
+<h4 id="validation-checklist-the-lab-asks-for-appropriate-messages">Validation checklist (the lab asks for "appropriate messages")</h4>
+<ul>
+<li><strong>Empty cart</strong> before remove/update/display → <code>if (cart.isEmpty())</code>.</li>
+<li><strong>Item not found</strong> on remove → <code>cart.remove(name)</code> returns <code>false</code>.</li>
+<li><strong>Bad index</strong> on update → check <code>0 &lt;= idx &lt; size()</code> (otherwise <code>IndexOutOfBoundsException</code>).</li>
+</ul>
+<hr />
+<h3 id="check-yourself_6">✅ Check yourself</h3>
+<p><strong>Q1.</strong> Which is faster for <code>get(5000)</code> on 10,000 elements?</p>
+<p><strong>A:</strong> <strong>ArrayList</strong> — direct index. LinkedList has to walk ~5000 nodes.</p>
+<p><strong>Q2.</strong> What does <code>list.remove("Bread")</code> return if "Bread" isn't there?</p>
+<p><strong>A:</strong> <code>false</code> (no exception).</p>
+<p><strong>Q3.</strong> Why put <code>sc.nextLine()</code> right after reading the menu choice?</p>
+<p><strong>A:</strong> <code>nextInt()</code> leaves the newline in the buffer; the next <code>nextLine()</code> (item name) would read an empty string.</p>
+<p><strong>Q4.</strong> Name 2 methods LinkedList has that ArrayList doesn't.</p>
+<p><strong>A:</strong> <code>addFirst</code>, <code>addLast</code>, <code>removeFirst</code>, <code>getFirst</code>, <code>peek</code>, <code>poll</code>, <code>push</code>, <code>pop</code>...</p>
+<hr />
+<h2 id="lab-8--listiterator-inheritance-extends-super--overriding">Lab 8 — ListIterator, Inheritance (<code>extends</code>, <code>super</code>) &amp; Overriding</h2>
+<blockquote>
+<p><strong>Goal:</strong> move a cursor through a list with <code>ListIterator</code>; reuse code via <strong>inheritance</strong>, and call parent members with <code>super</code>.</p>
+</blockquote>
+<hr />
+<h3 id="part-a--listiterator">Part A — ListIterator</h3>
+<h3 id="1-the-cursor-model">1. The cursor model ⭐</h3>
+<p>A ListIterator's cursor sits <strong>between</strong> elements, never <em>on</em> one.</p>
+<pre><code> list:      Buy groceries   Finish lab report   Call plumber
+ cursor:  ^               ^                   ^              ^
+        pos 0           pos 1               pos 2          pos 3
+</code></pre>
+<ul>
+<li><code>next()</code> → returns the element to the <strong>right</strong>, moves cursor right.</li>
+<li><code>previous()</code> → returns the element to the <strong>left</strong>, moves cursor left.</li>
+<li><code>next()</code> then <code>previous()</code> returns the <strong>same</strong> element twice.</li>
+</ul>
+<h3 id="2-methods">2. Methods</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hasNext()</code> / <code>hasPrevious()</code></td>
+<td>anything to the right/left?</td>
+<td>check before moving!</td>
+</tr>
+<tr>
+<td><code>next()</code> / <code>previous()</code></td>
+<td>move + return element</td>
+<td>throws <code>NoSuchElementException</code> at the boundary</td>
+</tr>
+<tr>
+<td><code>nextIndex()</code> / <code>previousIndex()</code></td>
+<td>index of element to the right/left</td>
+<td></td>
+</tr>
+<tr>
+<td><code>add(x)</code></td>
+<td>inserts <strong>at the cursor</strong> (before what <code>next()</code> would return)</td>
+<td>allowed any time</td>
+</tr>
+<tr>
+<td><code>set(x)</code></td>
+<td>replaces the <strong>last element returned</strong> by next/previous</td>
+<td>❌ <code>IllegalStateException</code> if nothing returned yet, or right after add/remove</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td>removes the <strong>last element returned</strong></td>
+<td>❌ same rule; can't call twice in a row</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">List&lt;String&gt; tasks = new ArrayList&lt;&gt;(...);
+ListIterator&lt;String&gt; it = tasks.listIterator();
+if (it.hasNext()) System.out.println(it.next());
+it.add(&quot;Pay electricity bill&quot;);     // goes after the one we just passed
+</code></pre>
+<h4 id="iterator-vs-listiterator">Iterator vs ListIterator</h4>
+<table>
+<thead>
+<tr>
+<th>Iterator</th>
+<th>ListIterator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>any Collection</td>
+<td><strong>List</strong> only</td>
+</tr>
+<tr>
+<td>forward only</td>
+<td>forward <strong>and</strong> backward</td>
+</tr>
+<tr>
+<td><code>remove()</code></td>
+<td><code>remove()</code>, <code>add()</code>, <code>set()</code>, indexes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="part-b--inheritance">Part B — Inheritance</h3>
+<h3 id="3-extends--is-a-relationship">3. <code>extends</code> — IS-A relationship</h3>
+<pre><code class="language-java">class ElectronicDevice {                 // parent / superclass / base
+    protected String brand;
+    protected boolean powerStatus;
+    void displayStatus() { ... }
+}
+
+class Smartphone extends ElectronicDevice {   // child / subclass / derived
+    private String operatingSystem;            // child ADDS its own fields
+    void showDetails() {
+        super.displayStatus();                 // reuse parent method
+        System.out.println(&quot;Operating System: &quot; + operatingSystem);
+    }
+}
+</code></pre>
+<p>"A Smartphone <strong>is an</strong> ElectronicDevice" → gets all its non-private members for free.</p>
+<h4 id="types-of-inheritance-in-java">Types of inheritance in Java</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Allowed with classes?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single (A ← B)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Multilevel (A ← B ← C)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Hierarchical (A ← B, A ← C)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Multiple (A, B ← C)</strong></td>
+<td>❌ — use <strong>interfaces</strong> (Lab 9)</td>
+</tr>
+</tbody>
+</table>
+<p>Why no multiple? <strong>Diamond problem</strong>: if both parents define <code>show()</code>, which one does the child get?</p>
+<ul>
+<li>Every class secretly extends <strong><code>Object</code></strong> (gives <code>toString</code>, <code>equals</code>, <code>hashCode</code>).</li>
+<li><code>private</code> members are <strong>not inherited</strong> (not accessible) → use <code>protected</code> or getters.</li>
+<li>Constructors are <strong>not inherited</strong>.</li>
+</ul>
+<h3 id="4-super--three-uses">4. <code>super</code> — three uses</h3>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Example</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call parent constructor</td>
+<td><code>super(brand, status);</code></td>
+<td>must be <strong>first line</strong> of child constructor</td>
+</tr>
+<tr>
+<td>Call parent method</td>
+<td><code>super.displayInfo();</code></td>
+<td>esp. when overridden</td>
+</tr>
+<tr>
+<td>Access parent field</td>
+<td><code>super.balance</code></td>
+<td>when child has a field with the same name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Constructor chaining:</strong> creating a child <strong>always</strong> runs the parent constructor first. If you don't write <code>super(...)</code>, Java inserts <code>super()</code> (no-arg) automatically → <strong>compile error if the parent has no no-arg constructor!</strong></p>
+<h3 id="5-method-overriding">5. Method overriding ⭐</h3>
+<p>Child redefines a parent method with the <strong>same signature</strong>.</p>
+<pre><code class="language-java">class Account { void displayAccountInfo() { ... } }
+
+class CheckingAccount extends Account {
+    @Override                          // compiler checks you really override (catches typos)
+    void displayAccountInfo() {
+        super.displayAccountInfo();    // parent's version first
+        System.out.println(&quot;Overdraft Limit: &quot; + overdraftLimit);
+    }
+}
+</code></pre>
+<h4 id="overloading-vs-overriding-asked-every-year">Overloading vs Overriding (asked EVERY year)</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where</td>
+<td>same class</td>
+<td>parent ↔ child</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td><strong>different</strong> params</td>
+<td><strong>same</strong> params</td>
+</tr>
+<tr>
+<td>Return type</td>
+<td>can differ</td>
+<td>same (or subtype)</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>any</td>
+<td><strong>can't be more restrictive</strong> (public → private ❌)</td>
+</tr>
+<tr>
+<td>Resolved</td>
+<td>compile time (static polymorphism)</td>
+<td><strong>runtime</strong> (dynamic polymorphism)</td>
+</tr>
+<tr>
+<td><code>static</code>/<code>private</code>/<code>final</code> methods</td>
+<td>can overload</td>
+<td><strong>cannot</strong> override</td>
+</tr>
+</tbody>
+</table>
+<h4 id="runtime-polymorphism-dynamic-method-dispatch">Runtime polymorphism (dynamic method dispatch)</h4>
+<pre><code class="language-java">Account a = new CheckingAccount(...);   // parent reference, child object  (upcasting)
+a.displayAccountInfo();                  // runs CheckingAccount's version — decided at RUNTIME
+</code></pre>
+<p>The <strong>object type</strong> picks the overridden method; the <strong>reference type</strong> decides what you're <em>allowed</em> to call.</p>
+<h4 id="final-keyword"><code>final</code> keyword</h4>
+<table>
+<thead>
+<tr>
+<th>On</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>variable</td>
+<td>constant</td>
+</tr>
+<tr>
+<td>method</td>
+<td>can't be overridden</td>
+</tr>
+<tr>
+<td>class</td>
+<td>can't be extended (e.g. <code>String</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="check-yourself_7">✅ Check yourself</h3>
+<p><strong>Q1.</strong> List [A, B, C]. <code>it.next(); it.next(); it.previous();</code> returns?</p>
+<p><strong>A:</strong> <code>B</code> — after two nexts cursor is between B and C; previous returns B.</p>
+<p><strong>Q2.</strong> Calling <code>it.set("X")</code> right after creating the iterator?</p>
+<p><strong>A:</strong> <code>IllegalStateException</code> — no element has been returned yet.</p>
+<p><strong>Q3.</strong> Parent has only <code>Parent(int x)</code>. Child constructor has no <code>super(...)</code>. What happens?</p>
+<p><strong>A:</strong> <strong>Compile error</strong> — Java inserts <code>super()</code>, but Parent has no no-arg constructor.</p>
+<p><strong>Q4.</strong> <code>Account a = new CheckingAccount(); a.displayAccountInfo();</code> — whose method runs?</p>
+<p><strong>A:</strong> <strong>CheckingAccount's</strong> — runtime polymorphism uses the actual object's type.</p>
+<p><strong>Q5.</strong> Can you override a static method?</p>
+<p><strong>A:</strong> No — a same-signature static method in the child <strong>hides</strong> the parent's; it's not polymorphic.</p>
+<hr />
+<h2 id="lab-9--interfaces-multiple-inheritance-comparable--comparator">Lab 9 — Interfaces, Multiple Inheritance, Comparable &amp; Comparator</h2>
+<blockquote>
+<p><strong>Goal:</strong> use interfaces as <strong>contracts</strong>, achieve multiple inheritance, and <strong>sort objects</strong> naturally (Comparable) or in custom ways (Comparator).</p>
+</blockquote>
+<hr />
+<h3 id="part-a--interfaces">Part A — Interfaces</h3>
+<h3 id="1-what-is-an-interface">1. What is an interface?</h3>
+<p>A <strong>contract</strong>: "any class that implements me promises to have these methods."</p>
+<pre><code class="language-java">interface Playable {
+    void playGame(String gameName);          // implicitly public abstract
+}
+interface Connectable {
+    void connectController(String type);
+}
+
+class GamingConsole implements Playable, Connectable {   // ✅ MULTIPLE interfaces
+    public void playGame(String g) { ... }               // MUST be public
+    public void connectController(String t) { ... }
+}
+</code></pre>
+<h4 id="rules">Rules</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Methods</td>
+<td><code>public abstract</code> by default (Java 8+ also allows <code>default</code> and <code>static</code> methods with bodies)</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td>always <code>public static final</code> (constants)</td>
+</tr>
+<tr>
+<td>Objects</td>
+<td><strong>can't</strong> do <code>new Playable()</code></td>
+</tr>
+<tr>
+<td>Implementing</td>
+<td>class must implement <strong>all</strong> abstract methods, else it must be declared <code>abstract</code></td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>implementing methods <strong>must be <code>public</code></strong> (can't reduce visibility) — common compile error!</td>
+</tr>
+<tr>
+<td>Multiple</td>
+<td>a class can <code>implements A, B, C</code>; an interface can <code>extends</code> many interfaces</td>
+</tr>
+<tr>
+<td>Order</td>
+<td><code>class X extends Parent implements A, B</code> (extends first)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="why-does-this-solve-the-diamond-problem">Why does this solve the diamond problem?</h4>
+<p>Interfaces (traditionally) have <strong>no method bodies</strong>, so two interfaces declaring the same method don't conflict — the class supplies the one implementation.</p>
+<h3 id="2-abstract-class-vs-interface">2. Abstract class vs Interface ⭐</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Abstract class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword</td>
+<td><code>abstract class</code> / <code>extends</code></td>
+<td><code>interface</code> / <code>implements</code></td>
+</tr>
+<tr>
+<td>Multiple inheritance</td>
+<td>❌ one only</td>
+<td>✅ many</td>
+</tr>
+<tr>
+<td>Method bodies</td>
+<td>abstract <strong>and</strong> concrete</td>
+<td>abstract (+ <code>default</code>/<code>static</code> since Java 8)</td>
+</tr>
+<tr>
+<td>Fields</td>
+<td>any kind</td>
+<td>only <code>public static final</code> constants</td>
+</tr>
+<tr>
+<td>Constructors</td>
+<td>✅ yes</td>
+<td>❌ no</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>"is-a" with shared code</td>
+<td>"can-do" capability</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-interface-as-a-type-polymorphism">3. Interface as a type (polymorphism)</h3>
+<pre><code class="language-java">Playable p = new GamingConsole();   // reference of interface type
+p.playGame(&quot;Fortnite&quot;);             // ✅
+p.connectController(&quot;Wireless&quot;);    // ❌ compile error — Playable doesn't know this method
+</code></pre>
+<hr />
+<h3 id="part-b--sorting-objects">Part B — Sorting objects</h3>
+<p><code>Collections.sort(list)</code> doesn't know how to compare <em>your</em> objects. You tell it — two ways:</p>
+<h3 id="4-comparable--the-natural-order-inside-the-class">4. Comparable — the <strong>natural</strong> order (inside the class)</h3>
+<pre><code class="language-java">class Student implements Comparable&lt;Student&gt; {
+    double gpa;
+    @Override
+    public int compareTo(Student other) {
+        return Double.compare(this.gpa, other.gpa);   // ascending by GPA
+    }
+}
+Collections.sort(students);    // uses compareTo
+</code></pre>
+<h4 id="compareto-contract">compareTo contract</h4>
+<table>
+<thead>
+<tr>
+<th>Return</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>negative</strong></td>
+<td><code>this</code> comes <strong>before</strong> <code>other</code></td>
+</tr>
+<tr>
+<td><strong>0</strong></td>
+<td>equal</td>
+</tr>
+<tr>
+<td><strong>positive</strong></td>
+<td><code>this</code> comes <strong>after</strong> <code>other</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ascending numbers: <code>Double.compare(this.x, o.x)</code> / <code>Integer.compare(...)</code>.</li>
+<li><strong>Descending</strong>: swap → <code>Double.compare(o.x, this.x)</code>.</li>
+<li>Strings: <code>this.name.compareTo(o.name)</code> (already a Comparable).</li>
+<li>⚠️ <code>return (int)(this.gpa - o.gpa);</code> is <strong>WRONG</strong> for doubles: 3.9 − 3.6 = 0.3 → <code>(int)</code> = 0 → "equal"!</li>
+</ul>
+<h3 id="5-comparator--custom--multiple-orders-outside-the-class">5. Comparator — <strong>custom / multiple</strong> orders (outside the class)</h3>
+<pre><code class="language-java">class PriceComparator implements Comparator&lt;Vehicle&gt; {
+    @Override
+    public int compare(Vehicle a, Vehicle b) {
+        return Double.compare(a.price, b.price);
+    }
+}
+class ModelComparator implements Comparator&lt;Vehicle&gt; {
+    public int compare(Vehicle a, Vehicle b) {
+        return a.model.compareTo(b.model);
+    }
+}
+Collections.sort(vehicles, new PriceComparator());
+Collections.sort(vehicles, new ModelComparator());
+</code></pre>
+<p>Java 8 shortcuts (nice to know, not required):</p>
+<pre><code class="language-java">vehicles.sort((a, b) -&gt; Double.compare(a.price, b.price));   // lambda
+vehicles.sort(Comparator.comparing(v -&gt; v.model));
+</code></pre>
+<h3 id="6-comparable-vs-comparator">6. Comparable vs Comparator ⭐</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Comparable</th>
+<th>Comparator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Package</td>
+<td><code>java.lang</code></td>
+<td><code>java.util</code></td>
+</tr>
+<tr>
+<td>Method</td>
+<td><code>compareTo(T o)</code> — <strong>1</strong> param</td>
+<td><code>compare(T a, T b)</code> — <strong>2</strong> params</td>
+</tr>
+<tr>
+<td>Where</td>
+<td><strong>inside</strong> the class being sorted</td>
+<td><strong>separate</strong> class (or lambda)</td>
+</tr>
+<tr>
+<td>How many orders</td>
+<td><strong>one</strong> natural order</td>
+<td><strong>any number</strong></td>
+</tr>
+<tr>
+<td>Modifies class?</td>
+<td>yes</td>
+<td>no (works even on classes you can't edit)</td>
+</tr>
+<tr>
+<td>Sort call</td>
+<td><code>Collections.sort(list)</code></td>
+<td><code>Collections.sort(list, comparator)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="check-yourself_8">✅ Check yourself</h3>
+<p><strong>Q1.</strong> Implementing an interface method without <code>public</code> — what happens?</p>
+<p><strong>A:</strong> <strong>Compile error</strong>: "attempting to assign weaker access privileges".</p>
+<p><strong>Q2.</strong> A variable declared in an interface is implicitly…?</p>
+<p><strong>A:</strong> <code>public static final</code>.</p>
+<p><strong>Q3.</strong> How do you sort by GPA <strong>descending</strong> with Comparable?</p>
+<p><strong>A:</strong> <code>return Double.compare(other.gpa, this.gpa);</code></p>
+<p><strong>Q4.</strong> You need to sort Students by name sometimes and roll number other times. Comparable or Comparator?</p>
+<p><strong>A:</strong> <strong>Comparator</strong> — one class per ordering (Comparable gives just one natural order).</p>
+<p><strong>Q5.</strong> Can an interface extend another interface? Can it implement one?</p>
+<p><strong>A:</strong> It can <strong>extend</strong> (even multiple). It can never <strong>implement</strong>.</p>
+<hr />
+<h2 id="lab-10--exception-handling">Lab 10 — Exception Handling</h2>
+<blockquote>
+<p><strong>Goal:</strong> handle runtime errors with <code>try / catch / finally</code>, create them with <code>throw</code>, and declare them with <code>throws</code> — so the program <strong>doesn't crash</strong>.</p>
+</blockquote>
+<hr />
+<h3 id="1-what-is-an-exception">1. What is an exception?</h3>
+<p>An <strong>event that disrupts normal flow</strong> at runtime. If nobody catches it → the program <strong>terminates abnormally</strong> and prints a stack trace.</p>
+<pre><code class="language-java">String s = &quot;Hello&quot;;
+s.charAt(10);    // 💥 StringIndexOutOfBoundsException — program dies here
+System.out.println(&quot;never printed&quot;);
+</code></pre>
+<h3 id="2-hierarchy">2. Hierarchy ⭐</h3>
+<pre><code>                 Throwable
+              /             \
+          Error            Exception
+   (OutOfMemoryError,     /           \
+    StackOverflowError)  IOException,   RuntimeException  ← UNCHECKED
+     don't catch these   SQLException     ├─ ArithmeticException
+                         ← CHECKED        ├─ NullPointerException
+                                          ├─ IndexOutOfBoundsException
+                                          │    ├─ ArrayIndexOutOfBoundsException
+                                          │    └─ StringIndexOutOfBoundsException
+                                          ├─ IllegalArgumentException
+                                          │    └─ NumberFormatException
+                                          ├─ ClassCastException
+                                          └─ InputMismatchException (Scanner)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Checked</th>
+<th>Unchecked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extends</td>
+<td><code>Exception</code> (not Runtime)</td>
+<td><code>RuntimeException</code></td>
+</tr>
+<tr>
+<td>Checked by</td>
+<td><strong>compiler</strong> — must catch or declare <code>throws</code></td>
+<td>nobody — optional</td>
+</tr>
+<tr>
+<td>Cause</td>
+<td>outside world (file missing, network)</td>
+<td><strong>programming bugs</strong></td>
+</tr>
+<tr>
+<td>Examples</td>
+<td><code>IOException</code>, <code>FileNotFoundException</code></td>
+<td>NPE, AIOOBE, ArithmeticException</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-common-runtime-exceptions--what-triggers-each">3. Common runtime exceptions — what triggers each</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10 / 0</code></td>
+<td><code>ArithmeticException</code> (but <code>10.0 / 0</code> = <code>Infinity</code>, no exception!)</td>
+</tr>
+<tr>
+<td><code>arr[5]</code> on length 5</td>
+<td><code>ArrayIndexOutOfBoundsException</code></td>
+</tr>
+<tr>
+<td><code>"Hi".charAt(5)</code></td>
+<td><code>StringIndexOutOfBoundsException</code></td>
+</tr>
+<tr>
+<td><code>list.get(9)</code> on small list</td>
+<td><code>IndexOutOfBoundsException</code></td>
+</tr>
+<tr>
+<td><code>String s = null; s.length();</code></td>
+<td><code>NullPointerException</code></td>
+</tr>
+<tr>
+<td><code>Integer.parseInt("abc")</code></td>
+<td><code>NumberFormatException</code></td>
+</tr>
+<tr>
+<td><code>sc.nextInt()</code> when user types "abc"</td>
+<td><code>InputMismatchException</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="4-try--catch--finally">4. try / catch / finally</h3>
+<pre><code class="language-java">try {
+    // risky code
+} catch (StringIndexOutOfBoundsException e) {
+    System.out.println(&quot;Error: Position out of range.&quot;);
+} catch (Exception e) {                      // general catch LAST
+    System.out.println(&quot;Something else: &quot; + e.getMessage());
+} finally {
+    // ALWAYS runs — exception or not, even after return. Use for cleanup (close files/scanner).
+}
+</code></pre>
+<h4 id="rules_1">Rules</h4>
+<ul>
+<li>Catch blocks are checked <strong>top to bottom</strong>; first match wins.</li>
+<li><strong>Child before parent!</strong> <code>catch (Exception e)</code> before <code>catch (ArithmeticException e)</code> → <strong>compile error</strong> (unreachable).</li>
+<li>Multi-catch: <code>catch (NullPointerException | ArithmeticException e)</code>.</li>
+<li><code>try</code> needs at least one <code>catch</code> <strong>or</strong> a <code>finally</code>.</li>
+<li><code>finally</code> is skipped only by <code>System.exit()</code> (or JVM crash).</li>
+</ul>
+<h4 id="exception-object-methods">Exception object methods</h4>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e.getMessage()</code></td>
+<td>the message string</td>
+</tr>
+<tr>
+<td><code>e.toString()</code></td>
+<td>class name + message</td>
+</tr>
+<tr>
+<td><code>e.printStackTrace()</code></td>
+<td>prints full trace</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="5-throw-vs-throws">5. <code>throw</code> vs <code>throws</code> ⭐</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>throw</code></th>
+<th><code>throws</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td><strong>creates/raises</strong> an exception <strong>now</strong></td>
+<td><strong>declares</strong> that a method <strong>might</strong> throw</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>inside method body</td>
+<td>in method <strong>signature</strong></td>
+</tr>
+<tr>
+<td>Followed by</td>
+<td>an <strong>object</strong>: <code>throw new X("msg");</code></td>
+<td><strong>class names</strong>: <code>throws X, Y</code></td>
+</tr>
+<tr>
+<td>How many</td>
+<td>one at a time</td>
+<td>can list several</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">static String processString(String[] words, int index)
+        throws NullPointerException, ArrayIndexOutOfBoundsException {   // declare
+    if (index &lt; 0)
+        throw new IllegalArgumentException(&quot;Index cannot be negative.&quot;);   // raise
+    if (words[index] == null)                // may itself throw AIOOBE for index &gt;= length
+        throw new NullPointerException(&quot;String value is null.&quot;);
+    return words[index].toUpperCase();
+}
+</code></pre>
+<blockquote>
+<p>For <strong>unchecked</strong> exceptions, <code>throws</code> is optional (documentation only). For <strong>checked</strong> ones, it's <strong>mandatory</strong> unless you catch them.</p>
+</blockquote>
+<hr />
+<h3 id="6-custom-exceptions">6. Custom exceptions</h3>
+<pre><code class="language-java">class InsufficientFundsException extends Exception {     // extends Exception → checked
+    InsufficientFundsException(String msg) { super(msg); }
+}
+
+void withdraw(double amt) throws InsufficientFundsException {
+    if (amt &gt; balance) throw new InsufficientFundsException(&quot;Balance too low&quot;);
+    balance -= amt;
+}
+</code></pre>
+<hr />
+<h3 id="check-yourself_9">✅ Check yourself</h3>
+<p><strong>Q1.</strong> What prints? <code>try { return 1; } finally { System.out.println("F"); }</code></p>
+<p><strong>A:</strong> <code>F</code> is printed, <strong>then</strong> 1 is returned. finally runs even after <code>return</code>.</p>
+<p><strong>Q2.</strong> <code>catch(Exception e){} catch(ArithmeticException e){}</code> compiles?</p>
+<p><strong>A:</strong> <strong>No</strong> — the second catch is unreachable (parent caught first).</p>
+<p><strong>Q3.</strong> Is <code>NullPointerException</code> checked or unchecked?</p>
+<p><strong>A:</strong> <strong>Unchecked</strong> (subclass of RuntimeException).</p>
+<p><strong>Q4.</strong> <code>System.out.println(5.0 / 0);</code>?</p>
+<p><strong>A:</strong> <code>Infinity</code> — floating-point division by zero does <strong>not</strong> throw.</p>
+<p><strong>Q5.</strong> Difference between throw and throws in one line?</p>
+<p><strong>A:</strong> <code>throw</code> actually raises an exception object; <code>throws</code> declares in the signature that a method might.</p>
+<hr />
+<h2 id="one-page-cheat-sheet">One-page cheat sheet</h2>
+<h3 id="program-skeleton">Program skeleton</h3>
+<pre><code class="language-java">import java.util.*;
+public class Main {                                   // file = Main.java
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt(); sc.nextLine();          // eat newline before nextLine!
+        String line = sc.nextLine();
+        Thing t = new Thing(line, n);
+        t.display();
+    }
+}
+class Thing {
+    private String name; private int qty;
+    Thing(String name, int qty) { this.name = name; this.qty = qty; }
+    void display() { System.out.printf(&quot;%s: %d%n&quot;, name, qty); }
+}
+</code></pre>
+<h3 id="top-traps">Top traps</h3>
+<table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7/2</code> = 3</td>
+<td><code>(double) 7 / 2</code></td>
+</tr>
+<tr>
+<td><code>float f = 3.5;</code> error</td>
+<td><code>3.5f</code></td>
+</tr>
+<tr>
+<td>switch without <code>break</code> → fall-through</td>
+<td>add <code>break</code></td>
+</tr>
+<tr>
+<td><code>nextInt()</code> then <code>nextLine()</code> reads ""</td>
+<td>extra <code>sc.nextLine()</code></td>
+</tr>
+<tr>
+<td><code>s1 == s2</code> on Strings</td>
+<td><code>s1.equals(s2)</code></td>
+</tr>
+<tr>
+<td><code>s.toUpperCase();</code> does nothing</td>
+<td><code>s = s.toUpperCase();</code></td>
+</tr>
+<tr>
+<td><code>new Car[3]</code> → 3 <strong>nulls</strong></td>
+<td><code>cars[i] = new Car(...)</code> in a loop</td>
+</tr>
+<tr>
+<td><code>arr.length</code> / <code>str.length()</code> / <code>list.size()</code></td>
+<td>three different things</td>
+</tr>
+<tr>
+<td><code>list.remove(2)</code> on <code>List&lt;Integer&gt;</code> removes <strong>index</strong></td>
+<td><code>remove(Integer.valueOf(2))</code></td>
+</tr>
+<tr>
+<td>remove inside for-each → <code>ConcurrentModificationException</code></td>
+<td><code>Iterator.remove()</code></td>
+</tr>
+<tr>
+<td><code>return (int)(a.gpa - b.gpa)</code></td>
+<td><code>Double.compare(a.gpa, b.gpa)</code></td>
+</tr>
+<tr>
+<td>interface method without <code>public</code></td>
+<td>add <code>public</code></td>
+</tr>
+<tr>
+<td><code>catch(Exception)</code> before <code>catch(ArithmeticException)</code></td>
+<td>child first</td>
+</tr>
+<tr>
+<td>parent has no no-arg constructor</td>
+<td>call <code>super(args)</code> first line</td>
+</tr>
+</tbody>
+</table>
+<h3 id="constructors">Constructors</h3>
+<ul>
+<li>Same name as class, <strong>no return type</strong>. Default given <strong>only if you write none</strong>.</li>
+<li><code>this(...)</code> / <code>super(...)</code> must be the <strong>first</strong> statement.</li>
+<li>Child creation always runs <strong>parent constructor first</strong>.</li>
+</ul>
+<h3 id="access-modifiers">Access modifiers</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>class</th>
+<th>package</th>
+<th>subclass</th>
+<th>world</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>private</td>
+<td>✅</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>default</td>
+<td>✅</td>
+<td>✅</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>protected</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>public</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="string--stringbuffer--stringbuilder">String / StringBuffer / StringBuilder</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>String</th>
+<th>StringBuffer</th>
+<th>StringBuilder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mutable</td>
+<td>❌</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>thread-safe</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>fastest edits</td>
+<td></td>
+<td></td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><code>StringTokenizer st = new StringTokenizer(s, " ,"); while (st.hasMoreTokens()) st.nextToken();</code></p>
+<h3 id="2d-from-1d-row--k--cols-col--k--cols-k--icols--j">2D from 1D: <code>row = k / cols</code>, <code>col = k % cols</code>, <code>k = i*cols + j</code></h3>
+<h3 id="collections">Collections</h3>
+<table>
+<thead>
+<tr>
+<th>op</th>
+<th>ArrayList / LinkedList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add end / at i</td>
+<td><code>add(x)</code> / <code>add(i, x)</code></td>
+</tr>
+<tr>
+<td>replace</td>
+<td><code>set(i, x)</code></td>
+</tr>
+<tr>
+<td>delete</td>
+<td><code>remove(i)</code> / <code>remove(obj)</code></td>
+</tr>
+<tr>
+<td>find</td>
+<td><code>contains(x)</code>, <code>indexOf(x)</code> (-1)</td>
+</tr>
+<tr>
+<td>LinkedList only</td>
+<td><code>addFirst/Last</code>, <code>removeFirst/Last</code>, <code>getFirst/Last</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ArrayList</th>
+<th>LinkedList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>get(i)</td>
+<td><strong>O(1)</strong></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>insert/delete front/middle</td>
+<td>O(n) shift</td>
+<td><strong>O(1)</strong> relink</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ListIterator:</strong> cursor sits <em>between</em> elements. <code>next()/previous()</code> move; <code>add()</code> inserts at cursor; <code>set()/remove()</code> act on the <strong>last returned</strong> element (else <code>IllegalStateException</code>).</p>
+<h3 id="inheritance">Inheritance</h3>
+<ul>
+<li><code>class B extends A</code> (one parent only). Multiple inheritance → <strong>interfaces</strong>.</li>
+<li><code>super.method()</code>, <code>super.field</code>, <code>super(args)</code>.</li>
+<li><code>final</code> var = constant, method = no override, class = no extend.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>same class</td>
+<td>parent ↔ child</td>
+</tr>
+<tr>
+<td>different params</td>
+<td>same signature</td>
+</tr>
+<tr>
+<td>compile time</td>
+<td><strong>runtime</strong> (dynamic dispatch)</td>
+</tr>
+<tr>
+<td>static/private/final OK</td>
+<td>static/private/final <strong>can't</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>Parent p = new Child(); p.m();</code> → <strong>Child's</strong> <code>m()</code> runs.</p>
+<h3 id="interface-vs-abstract-class">Interface vs Abstract class</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>interface</th>
+<th>abstract class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>multiple</td>
+<td>✅ <code>implements A, B</code></td>
+<td>❌</td>
+</tr>
+<tr>
+<td>fields</td>
+<td><code>public static final</code></td>
+<td>any</td>
+</tr>
+<tr>
+<td>constructors</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>methods</td>
+<td>abstract (+ default/static)</td>
+<td>abstract + concrete</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparable-vs-comparator">Comparable vs Comparator</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Comparable</th>
+<th>Comparator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>method</td>
+<td><code>compareTo(T o)</code></td>
+<td><code>compare(T a, T b)</code></td>
+</tr>
+<tr>
+<td>lives</td>
+<td>inside the class</td>
+<td>separate class / lambda</td>
+</tr>
+<tr>
+<td>orders</td>
+<td>one (natural)</td>
+<td>many</td>
+</tr>
+<tr>
+<td>sort</td>
+<td><code>Collections.sort(list)</code></td>
+<td><code>Collections.sort(list, new XComparator())</code></td>
+</tr>
+</tbody>
+</table>
+<p>Return <strong>negative</strong> → first arg first. Descending → swap operands.</p>
+<h3 id="exceptions">Exceptions</h3>
+<pre><code>Throwable → Error (don't catch)
+          → Exception → IOException…            CHECKED (catch or declare)
+                      → RuntimeException →       UNCHECKED
+                         Arithmetic, NullPointer, ArrayIndexOutOfBounds,
+                         StringIndexOutOfBounds, NumberFormat, IllegalArgument, InputMismatch
+</code></pre>
+<ul>
+<li><code>finally</code> <strong>always</strong> runs (even after <code>return</code>), except <code>System.exit()</code>.</li>
+<li><strong>throw</strong> = raise an object now (<code>throw new X("msg")</code>). <strong>throws</strong> = declare in signature (<code>throws X, Y</code>).</li>
+<li>Custom: <code>class MyEx extends Exception { MyEx(String m){ super(m); } }</code></li>
+<li><code>10/0</code> → ArithmeticException; <code>10.0/0</code> → <code>Infinity</code>.</li>
+</ul>
+<hr />
+<h2 id="exam-day-tips">Exam-day tips</h2>
+<ol>
+<li><strong>Read the expected output first.</strong> Match labels and format exactly (<code>printf("%.2f")</code> for 2 decimals).</li>
+<li>Write the class skeleton (fields, constructor, empty methods) <strong>before</strong> the logic. It earns partial marks.</li>
+<li>Put <code>sc.nextLine()</code> after every <code>nextInt()</code> / <code>nextDouble()</code> that is followed by a <code>nextLine()</code>.</li>
+<li>Positions in questions are <strong>1-based</strong> ("3rd movie"); Java indexes are <strong>0-based</strong>.</li>
+<li>Handle the edge cases the question mentions (empty list, not found, invalid index): print a message, don't crash.</li>
+<li>Compile early, compile often. One missing <code>}</code> costs more time than you think.</li>
+</ol>
+<hr />
+<p><em>Prepared for ACM Learn — Zero to Hero, OOP Lab Compre session.</em></p>
+</main></body></html>

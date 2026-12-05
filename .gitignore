@@ -1,0 +1,8 @@
+bin/
+*.class
+.vscode/
+portal/site/.vercel/
+presenter-script.html
+java_comprehensive_guide.md
+*.pdf
+*.docx
